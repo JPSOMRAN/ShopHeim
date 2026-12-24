@@ -1,5 +1,8 @@
 import Product from "../models/Product.js";
 
+const escapeRegex = (value = "") =>
+  value.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 // =======================================
 // Get All Products
 // =======================================
@@ -10,32 +13,33 @@ export const getProducts = async (req, res) => {
 
     let filter = {};
 
-    if (gender) {
+    if (typeof gender === "string" && gender.trim()) {
       filter.gender = {
-        $regex: gender,
+        $regex: `^${escapeRegex(gender)}$`,
         $options: "i",
       };
     }
 
-    if (category) {
+    if (typeof category === "string" && category.trim()) {
       filter.category = {
-        $regex: category,
+        $regex: escapeRegex(category),
         $options: "i",
       };
     }
 
-    if (brand) {
+    if (typeof brand === "string" && brand.trim()) {
       filter.brand = {
-        $regex: brand,
+        $regex: escapeRegex(brand),
         $options: "i",
       };
     }
 
-    if (search) {
+    if (typeof search === "string" && search.trim()) {
       const keywords = search
         .trim()
         .split(/\s+/)
-        .filter(Boolean);
+        .filter(Boolean)
+        .map(escapeRegex);
 
       filter.$and = keywords.map((word) => ({
         $or: [
@@ -131,14 +135,10 @@ export const createProduct = async (req, res) => {
 
 export const updateProduct = async (req, res) => {
   try {
-    const product = await Product.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      {
-        new: true,
-        runValidators: true,
-      }
-    );
+    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!product) {
       return res.status(404).json({
