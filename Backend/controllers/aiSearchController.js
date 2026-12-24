@@ -1,4 +1,4 @@
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import Product from "../models/Product.js";
 import { ai, GEMINI_MODEL, withTimeout } from "../utils/geminiClient.js";
 

@@ -1,6 +1,6 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -15,12 +15,12 @@ import orderRoutes from "./routes/orderRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 
-
-dotenv.config();
-
 connectDB();
 
 const app = express();
+
+// Trust first proxy (Render) so express-rate-limit reads real client IPs
+app.set("trust proxy", 1);
 
 // ====================================
 // ES Module __dirname
@@ -90,7 +90,6 @@ app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 
 app.use("/api/search", searchRoutes);
-
 
 app.use("/api/cart", cartRoutes);
 
