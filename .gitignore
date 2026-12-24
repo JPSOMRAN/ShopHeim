@@ -3,8 +3,9 @@ Backend/node_modules/
 Frontend/node_modules/
 
 # Environment Variables
-Backend/.env
-Frontend/.env
+.env
+.env.*
+!.env.example
 
 # Build
 Frontend/dist/
