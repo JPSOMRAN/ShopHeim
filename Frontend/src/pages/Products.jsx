@@ -28,8 +28,10 @@ function Products() {
   const category = searchParams.get("category") || "All";
   const brand = searchParams.get("brand") || "All";
   const price = searchParams.get("price") || "All";
-  const sortBy = searchParams.get("sort") || "Newest";
+  const explicitSort = searchParams.get("sort");
+  const sortBy = explicitSort || "Newest";
   const searchQuery = searchParams.get("search") || "";
+  const trimmedSearch = searchQuery.trim();
   const trendQuery = searchParams.get("trend") || "";
 
   // Helper: updates URL query params so Navbar links & dropdowns stay synced
@@ -43,6 +45,12 @@ function Products() {
     setSearchParams(nextParams);
   };
 
+  const clearSearch = () => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("search");
+    setSearchParams(nextParams);
+  };
+
   // =====================================
   // STATES
   // =====================================
@@ -50,8 +58,13 @@ function Products() {
   const [loading, setLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(true);
 
+  const [aiProducts, setAiProducts] = useState(null);
+  const [aiMeta, setAiMeta] = useState(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState("");
+
   // =====================================
-  // LOAD PRODUCTS
+  // LOAD ALL PRODUCTS (for browsing & fallback)
   // =====================================
   useEffect(() => {
     async function loadProducts() {
@@ -70,14 +83,103 @@ function Products() {
   }, []);
 
   // =====================================
+  // AI SEARCH (POST /api/products/ai-search)
+  // =====================================
+  useEffect(() => {
+    if (!trimmedSearch) {
+      setAiProducts(null);
+      setAiMeta(null);
+      setAiError("");
+      setAiLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    async function runAiSearch() {
+      try {
+        setAiLoading(true);
+        setAiError("");
+        setAiProducts(null);
+        setAiMeta(null);
+
+        const { data } = await API.post("/products/ai-search", {
+          query: trimmedSearch,
+        });
+
+        if (cancelled) return;
+
+        if (data?.success && Array.isArray(data.products)) {
+          setAiProducts(data.products);
+          setAiMeta({
+            source: data.source || "fallback",
+            filters: data.filters || {},
+            query: trimmedSearch,
+          });
+        } else {
+          setAiError("Showing standard search results.");
+        }
+      } catch (error) {
+        if (cancelled) return;
+        console.error("AI search error:", error);
+        if (error?.response?.status === 429) {
+          setAiError("Too many AI searches — showing standard search.");
+          toast.info("Rate limit reached. Showing standard search.");
+        } else {
+          setAiError("AI search unavailable — showing standard search.");
+        }
+      } finally {
+        if (!cancelled) {
+          setAiLoading(false);
+        }
+      }
+    }
+
+    runAiSearch();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [trimmedSearch]);
+
+  const isUsingAiResults = Boolean(trimmedSearch && aiProducts !== null);
+
+  const parsedFilterChips = useMemo(() => {
+    const f = aiMeta?.filters;
+    if (!f) return [];
+    const chips = [];
+    if (f.gender) chips.push(`Gender: ${f.gender}`);
+    if (f.category) chips.push(`Category: ${f.category}`);
+    if (f.brand) chips.push(`Brand: ${f.brand}`);
+    if (f.minPrice && f.maxPrice) {
+      chips.push(`₹${f.minPrice}–₹${f.maxPrice}`);
+    } else if (f.minPrice) {
+      chips.push(`Above ₹${f.minPrice}`);
+    } else if (f.maxPrice) {
+      chips.push(`Under ₹${f.maxPrice}`);
+    }
+    if (f.sort && f.sort !== "Newest") chips.push(`Sort: ${f.sort}`);
+    if (f.keywords) chips.push(`Keywords: ${f.keywords}`);
+    return chips;
+  }, [aiMeta]);
+
+  const sourceBadge = aiMeta
+    ? aiMeta.source === "ai"
+      ? { label: "AI Parsed", className: "ai-badge ai-badge--ai" }
+      : aiMeta.source === "cache"
+        ? { label: "Cached Result", className: "ai-badge ai-badge--cache" }
+        : { label: "Standard Search", className: "ai-badge ai-badge--fallback" }
+    : null;
+
+  // =====================================
   // FILTER + SORT
   // =====================================
   const filteredProducts = useMemo(() => {
-    let data = [...products];
+    let data = isUsingAiResults ? [...aiProducts] : [...products];
 
-    // SEARCH
-    if (searchQuery) {
-      const keyword = searchQuery.trim().toLowerCase();
+    // STANDARD CLIENT-SIDE SEARCH (only when AI search did not return results)
+    if (trimmedSearch && !isUsingAiResults) {
+      const keyword = trimmedSearch.toLowerCase();
       data = data.filter(
         (product) =>
           (product.name || "").toLowerCase().includes(keyword) ||
@@ -204,28 +306,42 @@ function Products() {
         break;
     }
 
-    // SORT
-    switch (sortBy) {
-      case "Price Low":
-        data.sort((a, b) => a.price - b.price);
-        break;
-      case "Price High":
-        data.sort((a, b) => b.price - a.price);
-        break;
-      case "Name":
-        data.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
-        break;
-      case "Newest":
-        data.sort(
-          (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
-        );
-        break;
-      default:
-        break;
+    // SORT (preserve backend AI sort unless user explicitly picks a sort dropdown)
+    if (!isUsingAiResults || explicitSort) {
+      switch (sortBy) {
+        case "Price Low":
+          data.sort((a, b) => a.price - b.price);
+          break;
+        case "Price High":
+          data.sort((a, b) => b.price - a.price);
+          break;
+        case "Name":
+          data.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+          break;
+        case "Newest":
+          data.sort(
+            (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+          );
+          break;
+        default:
+          break;
+      }
     }
 
     return data;
-  }, [products, gender, category, brand, price, sortBy, searchQuery, trendQuery]);
+  }, [
+    products,
+    aiProducts,
+    isUsingAiResults,
+    gender,
+    category,
+    brand,
+    price,
+    sortBy,
+    explicitSort,
+    trimmedSearch,
+    trendQuery,
+  ]);
 
   // =====================================
   // WISHLIST
@@ -256,10 +372,7 @@ function Products() {
     <section className="products-page">
       {/* BREADCRUMB */}
       <div className="breadcrumb">
-        <span
-          style={{ cursor: "pointer" }}
-          onClick={() => navigate("/")}
-        >
+        <span style={{ cursor: "pointer" }} onClick={() => navigate("/")}>
           Home
         </span>
         <span>/</span>
@@ -281,8 +394,8 @@ function Products() {
       <div className="products-header">
         <div className="products-title">
           <h1>
-            {searchQuery
-              ? `Search Results`
+            {trimmedSearch
+              ? "Search Results"
               : trendQuery
                 ? trendQuery
                     .replace("-", " ")
@@ -293,7 +406,43 @@ function Products() {
                     ? "Women"
                     : "All Products"}
           </h1>
-          <p>{filteredProducts.length} Products Found</p>
+          <p>
+            {aiLoading
+              ? "Searching products..."
+              : `${filteredProducts.length} Products Found`}
+          </p>
+
+          {trimmedSearch && (
+            <div className="ai-search-meta">
+              <div className="ai-search-status-row">
+                {sourceBadge && (
+                  <span className={sourceBadge.className}>
+                    {sourceBadge.label}
+                  </span>
+                )}
+                <span className="ai-query-text">for &ldquo;{trimmedSearch}&rdquo;</span>
+                <button
+                  type="button"
+                  className="ai-clear-btn"
+                  onClick={clearSearch}
+                >
+                  Clear ×
+                </button>
+              </div>
+
+              {parsedFilterChips.length > 0 && (
+                <div className="ai-filter-chips">
+                  {parsedFilterChips.map((chip) => (
+                    <span key={chip} className="ai-filter-chip">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {aiError && <p className="ai-search-note">{aiError}</p>}
+            </div>
+          )}
         </div>
 
         <div className="header-right">
@@ -384,7 +533,12 @@ function Products() {
         )}
 
         <div className="products-grid">
-          {filteredProducts.length === 0 ? (
+          {aiLoading ? (
+            <div className="no-products">
+              <h2>Searching...</h2>
+              <p>Understanding &ldquo;{trimmedSearch}&rdquo;</p>
+            </div>
+          ) : filteredProducts.length === 0 ? (
             <div className="no-products">
               <h2>No Products Found 😕</h2>
               <p>Try changing your filters or search.</p>
