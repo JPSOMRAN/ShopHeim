@@ -9,14 +9,12 @@
 }
 
 :root{
-
     --primary:#111111;
     --secondary:#ffffff;
     --accent:#d4af37;
     --light:#f6f6f6;
     --text:#222222;
     --shadow:0 6px 20px rgba(0,0,0,.12);
-
 }
 
 /* =====================================================
@@ -24,48 +22,31 @@
 ===================================================== */
 
 .navbar-wrapper{
-
     position:sticky;
     top:0;
-
     width:100%;
-
     display:flex;
     justify-content:center;
-
     padding:0;
-
     z-index:9999;
-
     background:#f7f3eb;
-
 }
+
 /* =====================================================
    NAVBAR
 ===================================================== */
 
 .navbar{
-
     width:100%;
-
     max-width:none;
-
     height:60px;
-
     background:#111;
-
     border-radius:0;
-
     display:flex;
-
     align-items:center;
-
     justify-content:space-between;
-
     padding:0 36px;
-
     box-shadow:0 2px 10px rgba(0,0,0,.12);
-
 }
 
 /* =====================================================
@@ -73,336 +54,133 @@
 ===================================================== */
 
 .logo{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:18px;
-
-    text-decoration:none;
-
-    flex-shrink:0;
-
-}
-/* =====================================================
-   LOGO IMAGE
-===================================================== */
-
-.logo-img{
-
-    width:46px;
-
-    height:46px;
-
-    border-radius:50%;
-
-    background:#fff;
-
-    padding:4px;
-
-    border:3px solid #fff;
-
-    object-fit:cover;
-
-}
-
-/* ===========================
-   LOGO CONTAINER
-=========================== */
-
-.logo{
-
     display:flex;
     align-items:center;
     gap:14px;
     text-decoration:none;
     flex-shrink:0;
-
 }
 
-/* ===========================
-   H LOGO HOLDER
-=========================== */
+/* H Style Logo Holder */
 
 .logo-holder{
-
     position:relative;
-
     width:60px;
-
     height:60px;
-
     display:flex;
-
     align-items:center;
-
     justify-content:center;
-
 }
 
 /* Left Black Column */
 
 .logo-holder::before{
-
     content:"";
-
     position:absolute;
-
     left:8px;
-
     top:0;
-
     width:10px;
-
     height:100%;
-
     background:#111;
-
     border-radius:8px;
-
     z-index:5;
-
 }
 
 /* Right Black Column */
 
 .logo-holder::after{
-
     content:"";
-
     position:absolute;
-
     right:8px;
-
     top:0;
-
     width:10px;
-
     height:100%;
-
     background:#111;
-
     border-radius:8px;
-
     z-index:5;
-
 }
 
 /* Logo Image */
 
 .logo-img{
-
     width:46px;
-
     height:46px;
-
     border-radius:50%;
-
     background:#fff;
-
     padding:4px;
-
     border:3px solid #fff;
-
     object-fit:cover;
-
     position:relative;
-
     z-index:10;
-
+    transition:.3s;
 }
-
 
 .logo:hover .logo-img{
-
     transform:rotate(-10deg) scale(1.06);
-
 }
 
-/* =====================================================
-   LOGO TEXT
-===================================================== */
+/* Logo Text */
 
 .logo-text{
-
     color:#ffffff;
-
     font-size:1.55rem;
-
     font-weight:800;
-
     letter-spacing:.4px;
-
     transition:.3s;
-
 }
 
 .logo:hover .logo-text{
-
     color:var(--accent);
-
 }
 
-/* ===========================
-   H STYLE LOGO
-=========================== */
-
-.logo-holder{
-
-    position:relative;
-
-    width:60px;
-
-    height:60px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-}
-
-.logo-holder::before{
-
-    content:"";
-
-    position:absolute;
-
-    left:8px;
-
-    top:0;
-
-    width:10px;
-
-    height:100%;
-
-    background:#111;
-
-    border-radius:8px;
-
-    z-index:5;
-
-}
-
-.logo-holder::after{
-
-    content:"";
-
-    position:absolute;
-
-    right:8px;
-
-    top:0;
-
-    width:10px;
-
-    height:100%;
-
-    background:#111;
-
-    border-radius:8px;
-
-    z-index:5;
-
-}
-
-.logo-img{
-
-    position:relative;
-
-    z-index:10;
-}
 /* =====================================================
    NAVIGATION LINKS
 ===================================================== */
 
 .nav-links{
-
     list-style:none;
-
     display:flex;
-
     align-items:center;
-
     gap:28px;
-
     margin-left:25px;
-
     flex:1;
-
     justify-content:center;
-
 }
 
 .nav-links li{
-
     list-style:none;
-
 }
 
 .nav-links a{
-
     position:relative;
-
     text-decoration:none;
-
     color:#ffffff;
-
     font-size:15px;
-
     font-weight:600;
-
     letter-spacing:.3px;
-
     transition:.3s;
-
 }
 
 .nav-links a::after{
-
     content:"";
-
     position:absolute;
-
     left:50%;
-
     bottom:-8px;
-
     width:0;
-
     height:2px;
-
     background:var(--accent);
-
     transform:translateX(-50%);
-
     transition:.3s;
-
 }
 
-.nav-links a:hover{
-
-    color:var(--accent);
-
-}
-
-.nav-links a:hover::after{
-
-    width:100%;
-
-}
+.nav-links a:hover,
 .nav-links a.active{
-
     color:var(--accent);
-
 }
 
+.nav-links a:hover::after,
 .nav-links a.active::after{
-
     width:100%;
-
 }
 
 /* =====================================================
@@ -410,84 +188,80 @@
 ===================================================== */
 
 .navbar-right{
-
     display:flex;
-
     align-items:center;
-
     gap:16px;
-
     flex-shrink:0;
-
 }
 
 /* =====================================================
    SEARCH CONTAINER
 ===================================================== */
 
+.search-wrapper,
+.mobile-search-wrapper{
+    position:relative;
+}
+
 .search-box{
-
-    width:300px;
-
+    width:340px;
     height:42px;
-
     display:flex;
-
     align-items:center;
-
     overflow:hidden;
-
     background:#ffffff;
-
     border-radius:999px;
-
     transition:.3s;
-
     border:2px solid transparent;
-
 }
 
 .search-box:focus-within{
-
     border-color:var(--accent);
-
     box-shadow:0 0 0 4px rgba(212,175,55,.15);
-
 }
-
 
 /* =====================================================
    SEARCH INPUT
 ===================================================== */
 
 .search-box input{
-
     flex:1;
-
+    min-width:0;
     height:100%;
-
     border:none;
-
     outline:none;
-
     background:transparent;
-
-    padding:0 18px;
-
+    padding:0 8px 0 18px;
     font-size:14px;
-
     font-weight:500;
-
     color:#222;
-
 }
 
 .search-box input::placeholder{
-
     color:#8b8b8b;
-
     font-weight:500;
+}
 
+.search-clear-btn{
+    width:28px;
+    height:28px;
+    border:none;
+    border-radius:50%;
+    background:transparent;
+    color:#888;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    cursor:pointer;
+    transition:.2s;
+    flex-shrink:0;
+    margin-right:4px;
+}
+
+.search-clear-btn:hover{
+    background:#f1f1f1;
+    color:#111;
 }
 
 /* =====================================================
@@ -495,668 +269,53 @@
 ===================================================== */
 
 .search-btn{
-
-    width:42px;
-
-    height:42px;
-
+    width:36px;
+    height:36px;
     border:none;
-
     border-radius:50%;
-
     background:#111;
-
     color:#fff;
-
     display:flex;
-
     align-items:center;
-
     justify-content:center;
-
-    font-size:16px;
-
+    font-size:15px;
     cursor:pointer;
-
     transition:.3s;
-
-    margin-right:4px;
-
+    margin-right:2px;
     flex-shrink:0;
-
 }
 
 .search-btn:hover{
-
     background:var(--accent);
-
     color:#fff;
-
-    transform:scale(1.08);
-
+    transform:scale(1.06);
 }
 
 .search-btn:active{
-
     transform:scale(.95);
-
 }
 
-/* =====================================================
-   REMOVE DEFAULT INPUT STYLES
-===================================================== */
+/* Remove default search input styles */
 
 .search-box input::-webkit-search-decoration,
 .search-box input::-webkit-search-cancel-button,
 .search-box input::-webkit-search-results-button,
 .search-box input::-webkit-search-results-decoration{
-
     display:none;
-
-}
-/* =====================================================
-   NAV ICONS
-===================================================== */
-
-.nav-icons{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
 }
 
 /* =====================================================
-   ICON BUTTON
+   SUGGESTIONS DROPDOWN
 ===================================================== */
-
-.icon-btn{
-
-    position:relative;
-
-    width:40px;
-
-    height:40px;
-
-    border:none;
-
-    border-radius:50%;
-
-    background:#ffffff;
-
-    color:#111;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:17px;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-    flex-shrink:0;
-
-}
-
-.icon-btn:hover{
-
-    background:var(--accent);
-
-    color:#fff;
-
-    transform:translateY(-2px);
-
-    box-shadow:0 10px 22px rgba(212,175,55,.35);
-
-}
-
-.icon-btn:active{
-
-    transform:scale(.95);
-
-}
-
-/* =====================================================
-   CART & WISHLIST
-===================================================== */
-
-.cart-icon{
-
-    position:relative;
-
-}
-
-/* =====================================================
-   BADGE
-===================================================== */
-
-.cart-badge{
-
-    position:absolute;
-
-    top:-5px;
-
-    right:-5px;
-
-    min-width:20px;
-
-    height:20px;
-
-    padding:0 5px;
-
-    border-radius:50px;
-
-    background:#ef4444;
-
-    color:#fff;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:10px;
-
-    font-weight:700;
-
-    border:2px solid #fff;
-
-    line-height:1;
-
-}
-
-/* =====================================================
-   MENU BUTTON
-===================================================== */
-
-.menu-btn{
-
-    display:none;
-
-    width:46px;
-
-    height:46px;
-
-    border:none;
-
-    border-radius:50%;
-
-    background:#ffffff;
-
-    color:#111;
-
-    cursor:pointer;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:20px;
-
-    transition:.3s;
-
-}
-
-.menu-btn:hover{
-
-    background:var(--accent);
-
-    color:#fff;
-
-}
-
-
-/* =====================================================
-   MOBILE MENU
-===================================================== */
-
-.mobile-menu{
-
-    position:fixed;
-
-    top:100px;
-
-    right:-100%;
-
-    width:320px;
-
-    height:calc(100vh - 110px);
-
-    background:#ffffff;
-
-    border-radius:24px 0 0 24px;
-
-    box-shadow:-12px 0 35px rgba(0,0,0,.12);
-
-    padding:28px 24px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:8px;
-
-    transition:.35s ease;
-
-    overflow-y:auto;
-
-    z-index:9998;
-
-}
-
-.mobile-menu.active{
-
-    right:0;
-
-}
-
-/* =====================================================
-   MOBILE SEARCH
-===================================================== */
-
-.mobile-search{
-
-    display:flex;
-
-    align-items:center;
-
-    margin-bottom:20px;
-
-    border:2px solid #ececec;
-
-    border-radius:999px;
-
-    overflow:hidden;
-
-    background:#fff;
-
-}
-
-.mobile-search input{
-
-    flex:1;
-
-    height:48px;
-
-    border:none;
-
-    outline:none;
-
-    padding:0 16px;
-
-    font-size:15px;
-
-    background:transparent;
-
-}
-
-.mobile-search button{
-
-    width:52px;
-
-    height:42px;
-
-    border:none;
-
-    background:#111;
-
-    color:#fff;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-.mobile-search button:hover{
-
-    background:var(--accent);
-
-}
-
-/* =====================================================
-   MOBILE LINKS
-===================================================== */
-
-.mobile-menu a{
-
-    text-decoration:none;
-
-    color:#222;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    padding:14px 10px;
-
-    border-radius:12px;
-
-    transition:.3s;
-
-}
-
-.mobile-menu a:hover{
-
-    background:#f6f6f6;
-
-    color:var(--accent);
-
-    padding-left:18px;
-
-}
-
-/* =====================================================
-   MOBILE ACCOUNT
-===================================================== */
-
-.mobile-account-btn{
-
-    margin-top:18px;
-
-    height:50px;
-
-    border:none;
-
-    border-radius:14px;
-
-    background:#111;
-
-    color:#fff;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    gap:10px;
-
-    font-size:15px;
-
-    font-weight:600;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-.mobile-account-btn:hover{
-
-    background:var(--accent);
-
-}
-
-/* =====================================================
-   LARGE LAPTOP
-===================================================== */
-
-@media (max-width:1400px){
-
-    .nav-links{
-
-        gap:26px;
-
-    }
-
-    .search-box{
-
-        width:280px;
-
-    }
-
-}
-
-/* =====================================================
-   LAPTOP
-===================================================== */
-
-@media (max-width:1200px){
-
-    .navbar{
-
-        padding:0 16px;
-
-    }
-
-    .logo-text{
-
-        font-size:1.45rem;
-
-    }
-
-    .nav-links{
-
-        gap:18px;
-
-    }
-
-    .nav-links a{
-
-        font-size:14px;
-
-    }
-
-    .search-box{
-
-        width:240px;
-
-    }
-
-}
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width:992px){
-
-    .nav-links{
-
-        display:none;
-
-    }
-
-    .search-box{
-
-        display:none;
-
-    }
-
-    .menu-btn{
-
-        display:flex;
-
-    }
-
-    .navbar{
-
-        height:68px;
-
-    }
-
-    .logo-img{
-
-        width:46px;
-
-        height:46px;
-
-    }
-
-    .logo-text{
-
-        font-size:1.4rem;
-
-    }
-
-}
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width:768px){
-
-    .navbar-wrapper{
-
-        top:10px;
-
-        padding:0 12px;
-
-    }
-
-    .navbar{
-
-        height:64px;
-
-        padding:0 14px;
-
-        border-radius:999px;
-
-    }
-
-    .logo{
-
-        gap:10px;
-
-    }
-
-    .logo-img{
-
-        width:46px;
-
-        height:46px;
-
-    }
-
-    .logo-text{
-
-        font-size:1.2rem;
-
-    }
-
-    .icon-btn{
-
-        width:40px;
-
-        height:40px;
-
-        font-size:16px;
-
-    }
-
-    .menu-btn{
-
-        width:40px;
-
-        height:40px;
-
-        font-size:18px;
-
-    }
-
-    .mobile-menu{
-
-        top:84px;
-
-        width:100%;
-
-        right:-100%;
-
-        border-radius:24px 24px 0 0;
-
-        height:calc(100vh - 84px);
-
-    }
-
-}
-
-/* =====================================================
-   SMALL MOBILE
-===================================================== */
-
-@media (max-width:480px){
-
-    .navbar-wrapper{
-
-        padding:0 8px;
-
-    }
-
-    .navbar{
-
-        padding:0 10px;
-
-    }
-
-    .logo-text{
-
-        display:none;
-
-    }
-
-    .logo-img{
-
-        width:46px;
-
-        height:46px;
-
-    }
-
-    .icon-btn{
-
-        width:36px;
-
-        height:36px;
-
-        font-size:15px;
-
-    }
-
-    .menu-btn{
-
-        width:36px;
-
-        height:36px;
-
-        font-size:17px;
-
-    }
-
-    .cart-badge{
-
-        min-width:17px;
-
-        height:17px;
-
-        font-size:9px;
-
-    }
-
-}
-.search-wrapper{
-    position:relative;
-}
-
-.mobile-search-wrapper{
-    position:relative;
-}
 
 .search-suggestions{
     position:absolute;
-    top:105%;
+    top:calc(100% + 6px);
     left:0;
     width:100%;
     background:#fff;
     border-radius:12px;
+    border:1px solid #ececec;
     box-shadow:0 10px 30px rgba(0,0,0,.15);
     z-index:99999;
     overflow:hidden;
@@ -1168,7 +327,7 @@
     align-items:center;
     padding:12px 16px;
     cursor:pointer;
-    transition:.25s;
+    transition:.2s;
 }
 
 .suggestion-item:hover{
@@ -1176,6 +335,7 @@
 }
 
 .suggestion-item span{
+    color:#111;
     font-size:14px;
     font-weight:600;
 }
@@ -1186,6 +346,334 @@
 }
 
 /* =====================================================
-   END NAVBAR
+   NAV ICONS
 ===================================================== */
 
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.icon-btn{
+    position:relative;
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:50%;
+    background:#ffffff;
+    color:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+    flex-shrink:0;
+}
+
+.icon-btn:hover{
+    background:var(--accent);
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(212,175,55,.35);
+}
+
+.icon-btn:active{
+    transform:scale(.95);
+}
+
+.cart-icon{
+    position:relative;
+}
+
+.cart-badge{
+    position:absolute;
+    top:-5px;
+    right:-5px;
+    min-width:20px;
+    height:20px;
+    padding:0 5px;
+    border-radius:50px;
+    background:#ef4444;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    font-weight:700;
+    border:2px solid #fff;
+    line-height:1;
+}
+
+/* =====================================================
+   MENU BUTTON
+===================================================== */
+
+.menu-btn{
+    display:none;
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    background:#ffffff;
+    color:#111;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    transition:.3s;
+}
+
+.menu-btn:hover{
+    background:var(--accent);
+    color:#fff;
+}
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+.mobile-menu{
+    position:fixed;
+    top:100px;
+    right:-100%;
+    width:320px;
+    height:calc(100vh - 110px);
+    background:#ffffff;
+    border-radius:24px 0 0 24px;
+    box-shadow:-12px 0 35px rgba(0,0,0,.12);
+    padding:28px 24px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    transition:.35s ease;
+    overflow-y:auto;
+    z-index:9998;
+}
+
+.mobile-menu.active{
+    right:0;
+}
+
+/* =====================================================
+   MOBILE SEARCH
+===================================================== */
+
+.mobile-search{
+    display:flex;
+    align-items:center;
+    margin-bottom:20px;
+    border:2px solid #ececec;
+    border-radius:999px;
+    overflow:hidden;
+    background:#fff;
+    transition:.25s;
+}
+
+.mobile-search:focus-within{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(212,175,55,.15);
+}
+
+.mobile-search input{
+    flex:1;
+    min-width:0;
+    height:46px;
+    border:none;
+    outline:none;
+    padding:0 8px 0 16px;
+    font-size:15px;
+    background:transparent;
+    color:#222;
+}
+
+.mobile-search .mobile-search-submit{
+    width:46px;
+    height:46px;
+    border:none;
+    background:#111;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.3s;
+    flex-shrink:0;
+}
+
+.mobile-search .mobile-search-submit:hover{
+    background:var(--accent);
+}
+
+/* =====================================================
+   MOBILE LINKS & ACCOUNT
+===================================================== */
+
+.mobile-menu a{
+    text-decoration:none;
+    color:#222;
+    font-size:16px;
+    font-weight:600;
+    padding:14px 10px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.mobile-menu a:hover{
+    background:#f6f6f6;
+    color:var(--accent);
+    padding-left:18px;
+}
+
+.mobile-account-btn{
+    margin-top:18px;
+    height:50px;
+    border:none;
+    border-radius:14px;
+    background:#111;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.mobile-account-btn:hover{
+    background:var(--accent);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width:1400px){
+    .nav-links{
+        gap:26px;
+    }
+
+    .search-box{
+        width:290px;
+    }
+}
+
+@media (max-width:1200px){
+    .navbar{
+        padding:0 16px;
+    }
+
+    .logo-text{
+        font-size:1.45rem;
+    }
+
+    .nav-links{
+        gap:18px;
+    }
+
+    .nav-links a{
+        font-size:14px;
+    }
+
+    .search-box{
+        width:250px;
+    }
+}
+
+@media (max-width:992px){
+    .nav-links{
+        display:none;
+    }
+
+    .search-box{
+        display:none;
+    }
+
+    .menu-btn{
+        display:flex;
+    }
+
+    .navbar{
+        height:68px;
+    }
+
+    .logo-text{
+        font-size:1.4rem;
+    }
+}
+
+@media (max-width:768px){
+    .navbar-wrapper{
+        top:10px;
+        padding:0 12px;
+    }
+
+    .navbar{
+        height:64px;
+        padding:0 14px;
+        border-radius:999px;
+    }
+
+    .logo{
+        gap:10px;
+    }
+
+    .logo-text{
+        font-size:1.2rem;
+    }
+
+    .icon-btn{
+        width:40px;
+        height:40px;
+        font-size:16px;
+    }
+
+    .menu-btn{
+        width:40px;
+        height:40px;
+        font-size:18px;
+    }
+
+    .mobile-menu{
+        top:84px;
+        width:100%;
+        right:-100%;
+        border-radius:24px 24px 0 0;
+        height:calc(100vh - 84px);
+    }
+}
+
+@media (max-width:480px){
+    .navbar-wrapper{
+        padding:0 8px;
+    }
+
+    .navbar{
+        padding:0 10px;
+    }
+
+    .logo-text{
+        display:none;
+    }
+
+    .icon-btn{
+        width:36px;
+        height:36px;
+        font-size:15px;
+    }
+
+    .menu-btn{
+        width:36px;
+        height:36px;
+        font-size:17px;
+    }
+
+    .cart-badge{
+        min-width:17px;
+        height:17px;
+        font-size:9px;
+    }
+}
