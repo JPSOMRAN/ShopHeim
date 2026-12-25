@@ -7,94 +7,96 @@ import ethnicImg from "../assets/arrivals/Ethnic.jpg";
 import bootsImg from "../assets/arrivals/FormBoots.jpg";
 
 function NewArrivals() {
-
   const navigate = useNavigate();
 
   const products = [
-
     {
       image: shirtImg,
       name: "Men's Casual Shirt",
-      price: "₹1499",
+      price: "₹1,499",
       gender: "Men",
       category: "Shirts",
+      pos: "center 15%",
     },
-
     {
       image: blazerImg,
       name: "Premium Blazer",
-      price: "₹3999",
+      price: "₹3,999",
       gender: "Men",
       category: "Blazers",
+      pos: "center 20%",
     },
-
     {
       image: ethnicImg,
       name: "Women's Ethnic Wear",
-      price: "₹2499",
+      price: "₹2,499",
       gender: "Women",
       category: "Ethnic Wear",
+      pos: "center 15%",
     },
-
     {
       image: bootsImg,
       name: "Formal Leather Boots",
-      price: "₹2999",
+      price: "₹2,999",
       gender: "Men",
       category: "Footwear",
+      pos: "center center",
     },
-
   ];
 
   return (
-
     <section className="arrivals">
+      <div className="bw-sec-head">
+        <div className="bw-sec-title-wrap">
+          <span className="bw-sec-eyebrow">Fresh Drops</span>
+          <h2 className="bw-sec-title">New Arrivals</h2>
+        </div>
 
-      <h2>NEW ARRIVALS</h2>
+        <button
+          type="button"
+          className="bw-sec-link"
+          onClick={() => navigate("/products?sort=Newest")}
+        >
+          View All →
+        </button>
+      </div>
 
       <div className="arrivals-grid">
-
-        {products.map((item, index) => (
-
+        {products.map((item) => (
           <div
             className="arrival-card"
-            key={index}
+            key={item.name}
             onClick={() =>
               navigate(
-                `/products?gender=${item.gender}&category=${encodeURIComponent(item.category)}`
+                `/products?gender=${encodeURIComponent(
+                  item.gender
+                )}&category=${encodeURIComponent(item.category)}`
               )
             }
           >
-
-            <img
-              src={item.image}
-              alt={item.name}
-            />
-
-            <div className="arrival-info">
-
-              <h3>{item.name}</h3>
-
-              <p>{item.price}</p>
-
-              <button>
-
-                Explore →
-
-              </button>
-
+            <div className="arrival-img-wrap">
+              <img
+                src={item.image}
+                alt={item.name}
+                loading="lazy"
+                style={{ objectPosition: item.pos }}
+              />
             </div>
 
+            <div className="arrival-info">
+              <h3>{item.name}</h3>
+              <div className="arrival-meta">
+                <p className="arrival-price">{item.price}</p>
+                <button type="button" className="arrival-cta">
+                  Explore →
+                </button>
+              </div>
+            </div>
           </div>
-
         ))}
-
       </div>
-
     </section>
-
   );
-
 }
 
 export default NewArrivals;
