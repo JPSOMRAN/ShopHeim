@@ -78,8 +78,8 @@
 
 .filters-sidebar {
   position: sticky;
-  top: 118px;
-  max-height: calc(100vh - 136px);
+  top: 112px;
+  max-height: calc(100vh - 128px);
   overflow-y: auto;
   background: var(--bg-surface, #ffffff);
   border: 1px solid var(--border-subtle, #e6e0d6);
@@ -121,6 +121,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent-terracotta, #c46838);
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -232,6 +233,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-top: 8px;
   font-size: 0.78rem;
   color: var(--text-muted, #938b82);
@@ -240,6 +242,7 @@
 .bw-price-bounds strong {
   color: var(--accent-ink, #141414);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .bw-price-presets {
@@ -257,6 +260,7 @@
   padding: 6px 8px;
   font-size: 0.74rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -285,7 +289,7 @@
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 16px;
 }
 
@@ -302,7 +306,7 @@
 
 .products-title h1 {
   font-family: var(--font-display, "Playfair Display", Georgia, serif);
-  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-size: clamp(1.45rem, 2.4vw, 2.15rem);
   font-weight: 700;
   color: var(--accent-ink, #141414);
   line-height: 1.15;
@@ -405,6 +409,7 @@
 .header-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   flex-shrink: 0;
 }
@@ -421,6 +426,8 @@
   color: var(--accent-ink, #141414);
   font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -447,6 +454,7 @@
   color: var(--text-secondary, #686159);
   font-size: 0.82rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -691,6 +699,7 @@
   gap: 5px;
   font-size: 0.72rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .bw-stock-dot {
@@ -788,8 +797,8 @@
 
 .bw-detail-pane {
   position: sticky;
-  top: 118px;
-  max-height: calc(100vh - 136px);
+  top: 112px;
+  max-height: calc(100vh - 128px);
   overflow-y: auto;
   background: var(--bg-surface, #ffffff);
   border: 1px solid var(--border-subtle, #e6e0d6);
@@ -1039,13 +1048,14 @@
 }
 
 /* =====================================================
-   RESPONSIVE (< 1280px: Right Detail Becomes Slide Drawer)
+   RESPONSIVE: LAPTOP (<= 1279px) — Right Detail Becomes Slide Drawer
 ===================================================== */
 
 @media (max-width: 1279px) {
   .bw-catalog-shell,
   .bw-catalog-shell.detail-hidden {
     grid-template-columns: 230px minmax(0, 1fr);
+    gap: 20px;
   }
 
   .bw-catalog-shell.filters-hidden,
@@ -1087,26 +1097,69 @@
   }
 }
 
+/* =====================================================
+   RESPONSIVE: HALF-SCREEN / TABLET (681px – 900px)
+   Keep Filters Docked on the LEFT
+===================================================== */
+
 @media (max-width: 900px) {
   .bw-catalog-shell,
   .bw-catalog-shell.detail-hidden {
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .filters-sidebar {
+    top: 108px;
+    max-height: calc(100vh - 124px);
+    padding: 16px 14px;
+  }
+
+  .filters-head h2 {
+    font-size: 1.05rem;
+  }
+
+  .facet-check {
+    font-size: 0.81rem;
+    gap: 7px;
+  }
+
+  .facet-check small {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+  }
+
+  .bw-preset-chip {
+    padding: 5px 6px;
+    font-size: 0.7rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE: PHONE (<= 680px) — Stack Filters Above Grid
+===================================================== */
+
+@media (max-width: 680px) {
+  .products-page {
+    padding: 14px 0 48px;
+  }
+
+  .bw-catalog-shell,
+  .bw-catalog-shell.detail-hidden,
+  .bw-catalog-shell.filters-hidden,
+  .bw-catalog-shell.filters-hidden.detail-hidden {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .filters-sidebar {
     position: static;
     max-height: none;
-  }
-
-  .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-    gap: 14px;
-  }
-}
-
-@media (max-width: 576px) {
-  .products-page {
-    padding: 14px 0 48px;
+    padding: 16px;
   }
 
   .products-grid {
