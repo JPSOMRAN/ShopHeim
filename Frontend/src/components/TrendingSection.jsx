@@ -34,9 +34,19 @@ function TrendingSection() {
 
   return (
     <section className="trending">
-      <div className="section-heading">
-        <span className="section-eyebrow">Seasonal Edits</span>
-        <h2>Trending Collections</h2>
+      <div className="bw-sec-head">
+        <div className="bw-sec-title-wrap">
+          <span className="bw-sec-eyebrow">Seasonal Edits</span>
+          <h2 className="bw-sec-title">Trending Collections</h2>
+        </div>
+
+        <button
+          type="button"
+          className="bw-sec-link"
+          onClick={() => navigate("/products")}
+        >
+          View All →
+        </button>
       </div>
 
       <div className="trending-grid">
