@@ -1,11 +1,8 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
 
 import Home from "./pages/Home";
-
-import Men from "./pages/Men";
-import Women from "./pages/Women";
 import Search from "./pages/Search";
 
 import Products from "./pages/Products";
@@ -37,20 +34,23 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* ===========================
             ALL USER PAGES
         =========================== */}
-
         <Route element={<MainLayout />}>
-
           <Route path="/" element={<Home />} />
 
           <Route path="/products" element={<Products />} />
 
-          <Route path="/men" element={<Men />} />
+          <Route
+            path="/men"
+            element={<Navigate to="/products?gender=Men" replace />}
+          />
 
-          <Route path="/women" element={<Women />} />
+          <Route
+            path="/women"
+            element={<Navigate to="/products?gender=Women" replace />}
+          />
 
           <Route path="/search" element={<Search />} />
 
@@ -75,43 +75,26 @@ function App() {
           <Route path="/help" element={<Help />} />
 
           {/* AUTH PAGES NOW HAVE NAVBAR */}
-
           <Route path="/login" element={<Login />} />
 
           <Route path="/register" element={<Register />} />
-
         </Route>
 
         {/* ===========================
             ADMIN
         =========================== */}
-
         <Route path="/admin" element={<AdminDashboard />} />
 
-        <Route
-          path="/admin/products"
-          element={<ManageProducts />}
-        />
+        <Route path="/admin/products" element={<ManageProducts />} />
 
-        <Route
-          path="/admin/orders"
-          element={<ManageOrders />}
-        />
+        <Route path="/admin/orders" element={<ManageOrders />} />
 
-        <Route
-          path="/admin/users"
-          element={<ManageUsers />}
-        />
+        <Route path="/admin/users" element={<ManageUsers />} />
 
         {/* ===========================
             404
         =========================== */}
-
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
-
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
