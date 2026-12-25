@@ -10,33 +10,27 @@ function CategorySection() {
   const navigate = useNavigate();
 
   const categories = [
-    {
-      name: "Men",
-      image: menImg,
-      route: "/products?gender=Men",
-    },
-    {
-      name: "Women",
-      image: womenImg,
-      route: "/products?gender=Women",
-    },
-    {
-      name: "Boys",
-      image: boysImg,
-      route: "/products?gender=Boys",
-    },
-    {
-      name: "Girls",
-      image: girlsImg,
-      route: "/products?gender=Girls",
-    },
+    { name: "Men", image: menImg, route: "/products?gender=Men" },
+    { name: "Women", image: womenImg, route: "/products?gender=Women" },
+    { name: "Boys", image: boysImg, route: "/products?gender=Boys" },
+    { name: "Girls", image: girlsImg, route: "/products?gender=Girls" },
   ];
 
   return (
     <section className="categories">
-      <div className="section-heading">
-        <span className="section-eyebrow">Curated Departments</span>
-        <h2>Shop by Category</h2>
+      <div className="bw-sec-head">
+        <div className="bw-sec-title-wrap">
+          <span className="bw-sec-eyebrow">Curated Departments</span>
+          <h2 className="bw-sec-title">Shop by Category</h2>
+        </div>
+
+        <button
+          type="button"
+          className="bw-sec-link"
+          onClick={() => navigate("/products")}
+        >
+          Shop All →
+        </button>
       </div>
 
       <div className="category-grid">
