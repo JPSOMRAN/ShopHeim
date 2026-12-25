@@ -149,6 +149,7 @@ function Products() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(true);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("All");
   const [maxPriceLimit, setMaxPriceLimit] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -172,6 +173,16 @@ function Products() {
   const [aiMeta, setAiMeta] = useState(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState("");
+
+  // Lock background scroll while a mobile drawer is open
+  useEffect(() => {
+    if (!mobileFiltersOpen && !drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileFiltersOpen, drawerOpen]);
 
   // =====================================
   // LOAD ALL PRODUCTS
@@ -553,14 +564,15 @@ function Products() {
     startIndex + ITEMS_PER_PAGE
   );
 
-  const hasActiveFilters =
-    gender !== "All" ||
-    selectedCategories.length > 0 ||
-    selectedBrands.length > 0 ||
-    pricePreset !== "All" ||
-    maxPriceLimit !== null ||
-    activeTab !== "All" ||
-    Boolean(trendQuery);
+  const activeFilterCount =
+    (gender !== "All" ? 1 : 0) +
+    selectedCategories.length +
+    selectedBrands.length +
+    (pricePreset !== "All" ? 1 : 0) +
+    (maxPriceLimit !== null ? 1 : 0) +
+    (trendQuery ? 1 : 0);
+
+  const hasActiveFilters = activeFilterCount > 0 || activeTab !== "All";
 
   const clearAllFilters = () => {
     setMaxPriceLimit(null);
@@ -576,6 +588,14 @@ function Products() {
 
   const toggleAccordion = (key) => {
     setOpenAccordions((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleToggleFilters = () => {
+    if (window.innerWidth <= 680) {
+      setMobileFiltersOpen((prev) => !prev);
+    } else {
+      setShowFilters((prev) => !prev);
+    }
   };
 
   // =====================================
@@ -672,19 +692,32 @@ function Products() {
         </span>
       </div>
 
+      {/* MOBILE FILTER BACKDROP (<= 680px) */}
+      {mobileFiltersOpen && (
+        <div
+          className="bw-filters-backdrop"
+          onClick={() => setMobileFiltersOpen(false)}
+        />
+      )}
+
       {/* 3-COLUMN MASTER-DETAIL SHELL */}
       <div
         className={`bw-catalog-shell ${showFilters ? "" : "filters-hidden"} ${
           selectedProduct ? "" : "detail-hidden"
         }`}
       >
-        {/* ================= 1. LEFT FACET SIDEBAR ================= */}
-        {showFilters && (
-          <aside className="filters-sidebar" aria-label="Product filters">
-            <div className="filters-head">
-              <h2>
-                <FaFilter className="filters-head-icon" /> Filters
-              </h2>
+        {/* ================= 1. LEFT FACET SIDEBAR / MOBILE DRAWER ================= */}
+        <aside
+          className={`filters-sidebar ${showFilters ? "" : "is-desktop-hidden"} ${
+            mobileFiltersOpen ? "is-mobile-open" : ""
+          }`}
+          aria-label="Product filters"
+        >
+          <div className="filters-head">
+            <h2>
+              <FaFilter className="filters-head-icon" /> Filters
+            </h2>
+            <div className="filters-head-actions">
               {hasActiveFilters && (
                 <button
                   type="button"
@@ -694,8 +727,18 @@ function Products() {
                   Clear all
                 </button>
               )}
+              <button
+                type="button"
+                className="bw-icon-circle bw-filters-mobile-close"
+                aria-label="Close filters"
+                onClick={() => setMobileFiltersOpen(false)}
+              >
+                <FaTimes />
+              </button>
             </div>
+          </div>
 
+          <div className="filters-body">
             {/* Gender Group */}
             <div className="facet-group">
               <button
@@ -861,8 +904,19 @@ function Products() {
                 </div>
               )}
             </div>
-          </aside>
-        )}
+          </div>
+
+          <div className="bw-filters-mobile-footer">
+            <button
+              type="button"
+              className="bw-espresso-cta"
+              onClick={() => setMobileFiltersOpen(false)}
+            >
+              Show {filteredProducts.length}{" "}
+              {filteredProducts.length === 1 ? "Product" : "Products"}
+            </button>
+          </div>
+        </aside>
 
         {/* ================= 2. CENTER CATALOG ================= */}
         <div className="bw-catalog-main">
@@ -916,9 +970,15 @@ function Products() {
               <button
                 type="button"
                 className="filter-btn"
-                onClick={() => setShowFilters((prev) => !prev)}
+                onClick={handleToggleFilters}
               >
-                <FaFilter /> {showFilters ? "Hide Filters" : "Filters"}
+                <FaFilter />
+                <span className="filter-btn-desktop">
+                  {showFilters ? "Hide Filters" : "Filters"}
+                </span>
+                <span className="filter-btn-mobile">
+                  Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+                </span>
               </button>
               <CustomDropdown
                 value={sortBy}
