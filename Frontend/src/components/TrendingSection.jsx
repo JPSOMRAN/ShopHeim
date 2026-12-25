@@ -7,7 +7,6 @@ import menActive from "../assets/trending/men-active.jpg";
 import womenActive from "../assets/trending/women-active.jpg";
 import western from "../assets/trending/western.jpg";
 import sports from "../assets/trending/sports.jpg";
-
 import lounge from "../assets/trending/lounge.jpg";
 import innerwear from "../assets/trending/innerwear.jpg";
 import watches from "../assets/trending/watches.jpg";
@@ -19,111 +18,40 @@ function TrendingSection() {
   const navigate = useNavigate();
 
   const trends = [
-    {
-      image: ethnic,
-      title: "Ethnic Wear",
-      offer: "50-80% OFF",
-      slug: "ethnic",
-    },
-
-    {
-      image: casual,
-      title: "Casual Wear",
-      offer: "40-80% OFF",
-      slug: "casual",
-    },
-
-    {
-      image: menActive,
-      title: "Men's Activewear",
-      offer: "30-70% OFF",
-      slug: "men-active",
-    },
-
-    {
-      image: womenActive,
-      title: "Women's Activewear",
-      offer: "30-70% OFF",
-      slug: "women-active",
-    },
-
-    {
-      image: western,
-      title: "Western Wear",
-      offer: "40-80% OFF",
-      slug: "western",
-    },
-
-    {
-      image: sports,
-      title: "Sportswear",
-      offer: "30-80% OFF",
-      slug: "sports",
-    },
-
-    {
-      image: lounge,
-      title: "Loungewear",
-      offer: "30-60% OFF",
-      slug: "lounge",
-    },
-
-    {
-      image: innerwear,
-      title: "Innerwear",
-      offer: "UP TO 70% OFF",
-      slug: "innerwear",
-    },
-
-    {
-      image: watches,
-      title: "Watches",
-      offer: "UP TO 80% OFF",
-      slug: "watches",
-    },
-
-    {
-      image: grooming,
-      title: "Grooming",
-      offer: "UP TO 60% OFF",
-      slug: "grooming",
-    },
-
-    {
-      image: beauty,
-      title: "Beauty & Makeup",
-      offer: "UP TO 60% OFF",
-      slug: "beauty",
-    },
-
-    {
-      image: footwear,
-      title: "Footwear",
-      offer: "UP TO 70% OFF",
-      slug: "footwear",
-    },
+    { image: ethnic, title: "Ethnic Wear", offer: "50–80% OFF", slug: "ethnic" },
+    { image: casual, title: "Casual Wear", offer: "40–80% OFF", slug: "casual" },
+    { image: menActive, title: "Men's Activewear", offer: "30–70% OFF", slug: "men-active" },
+    { image: womenActive, title: "Women's Activewear", offer: "30–70% OFF", slug: "women-active" },
+    { image: western, title: "Western Wear", offer: "40–80% OFF", slug: "western" },
+    { image: sports, title: "Sportswear", offer: "30–80% OFF", slug: "sports" },
+    { image: lounge, title: "Loungewear", offer: "30–60% OFF", slug: "lounge" },
+    { image: innerwear, title: "Innerwear", offer: "Up to 70% OFF", slug: "innerwear" },
+    { image: watches, title: "Watches", offer: "Up to 80% OFF", slug: "watches" },
+    { image: grooming, title: "Grooming", offer: "Up to 60% OFF", slug: "grooming" },
+    { image: beauty, title: "Beauty & Makeup", offer: "Up to 60% OFF", slug: "beauty" },
+    { image: footwear, title: "Footwear", offer: "Up to 70% OFF", slug: "footwear" },
   ];
 
   return (
     <section className="trending">
-      <h2>TRENDING COLLECTIONS</h2>
+      <div className="section-heading">
+        <span className="section-eyebrow">Seasonal Edits</span>
+        <h2>Trending Collections</h2>
+      </div>
 
       <div className="trending-grid">
-        {trends.map((item, index) => (
+        {trends.map((item) => (
           <div
-            key={index}
+            key={item.slug}
             className="trend-card"
-            style={{ cursor: "pointer" }}
             onClick={() => navigate(`/products?trend=${item.slug}`)}
           >
-            <img src={item.image} alt={item.title} />
+            <img src={item.image} alt={item.title} loading="lazy" />
 
             <div className="trend-info">
+              <span className="trend-offer-pill">{item.offer}</span>
               <h3>{item.title}</h3>
-
-              <h4>{item.offer}</h4>
-
-              <span>Shop Now</span>
+              <span className="trend-cta">Shop Now →</span>
             </div>
           </div>
         ))}
