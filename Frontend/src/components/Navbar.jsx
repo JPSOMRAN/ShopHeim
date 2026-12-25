@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-
 import {
   FaBars,
   FaTimes,
@@ -11,11 +10,8 @@ import {
 } from "react-icons/fa";
 
 import logo from "../assets/logosh.png";
-
 import "../styles/Navbar.css";
-
 import API from "../services/api";
-
 import useCart from "../hooks/useCart";
 import useWishlist from "../hooks/useWishlist";
 
@@ -27,12 +23,10 @@ function Navbar() {
   // ==========================
   // STATES
   // ==========================
-
   const [searchTerm, setSearchTerm] = useState(
     () => new URLSearchParams(window.location.search).get("search") || ""
   );
   const [menuOpen, setMenuOpen] = useState(false);
-
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
@@ -43,13 +37,36 @@ function Navbar() {
     (total, item) => total + item.quantity,
     0
   );
-
   const wishlistCount = wishlistItems.length;
+
+  // ==========================
+  // ACTIVE LINK CHECK
+  // ==========================
+  const isActiveLink = (type) => {
+    const params = new URLSearchParams(location.search);
+    const genderParam = (params.get("gender") || "").toLowerCase();
+    const trendParam = (params.get("trend") || "").toLowerCase();
+
+    if (type === "home") return location.pathname === "/";
+    if (type === "men")
+      return location.pathname === "/products" && genderParam === "men";
+    if (type === "women")
+      return location.pathname === "/products" && genderParam === "women";
+    if (type === "sports")
+      return location.pathname === "/products" && trendParam === "sports";
+    if (type === "shop") {
+      return (
+        location.pathname === "/products" &&
+        !genderParam &&
+        trendParam !== "sports"
+      );
+    }
+    return false;
+  };
 
   // ==========================
   // SYNC SEARCH INPUT WITH URL
   // ==========================
-
   useEffect(() => {
     const urlSearch =
       new URLSearchParams(location.search).get("search") || "";
@@ -61,7 +78,6 @@ function Navbar() {
   // ==========================
   // LIVE SEARCH SUGGESTIONS
   // ==========================
-
   useEffect(() => {
     if (!isSearchFocusedRef.current) {
       return;
@@ -96,9 +112,8 @@ function Navbar() {
   }, [searchTerm]);
 
   // ==========================
-  // SEARCH
+  // SEARCH HANDLERS
   // ==========================
-
   const handleSearch = () => {
     const keyword = searchTerm.trim();
     isSearchFocusedRef.current = false;
@@ -144,16 +159,9 @@ function Navbar() {
   // ==========================
   // ACCOUNT
   // ==========================
-
   const handleAccount = () => {
     const token = localStorage.getItem("token");
-
-    if (token) {
-      navigate("/account");
-    } else {
-      navigate("/login");
-    }
-
+    navigate(token ? "/account" : "/login");
     setMenuOpen(false);
   };
 
@@ -165,64 +173,81 @@ function Navbar() {
 
   return (
     <div className="navbar-wrapper">
+      {/* ================= Top Announcement Strip ================= */}
+      <div className="announcement-bar">
+        <span>Free Delivery Above ₹999</span>
+        <span className="announcement-dot" aria-hidden="true">•</span>
+        <span>7-Day Easy Returns</span>
+        <span
+          className="announcement-dot announcement-hide-sm"
+          aria-hidden="true"
+        >
+          •
+        </span>
+        <span className="announcement-hide-sm">Pan-India Shipping</span>
+      </div>
+
       <header className="navbar">
         {/* ================= Logo ================= */}
         <Link to="/" className="logo" onClick={closeMenu}>
           <div className="logo-holder">
             <img src={logo} alt="ShopHeim Logo" className="logo-img" />
           </div>
-
           <span className="logo-text">ShopHeim</span>
         </Link>
 
         {/* ================= Desktop Navigation ================= */}
         <ul className="nav-links">
           <li>
-            <Link to="/" onClick={closeMenu}>
+            <Link
+              to="/"
+              className={isActiveLink("home") ? "active" : ""}
+              onClick={closeMenu}
+            >
               Home
             </Link>
           </li>
-
           <li>
-            <Link to="/products?gender=Men" onClick={closeMenu}>
+            <Link
+              to="/products?gender=Men"
+              className={isActiveLink("men") ? "active" : ""}
+              onClick={closeMenu}
+            >
               Men
             </Link>
           </li>
-
           <li>
-            <Link to="/products?gender=Women" onClick={closeMenu}>
+            <Link
+              to="/products?gender=Women"
+              className={isActiveLink("women") ? "active" : ""}
+              onClick={closeMenu}
+            >
               Women
             </Link>
           </li>
-
           <li>
-            <Link to="/products" onClick={closeMenu}>
+            <Link
+              to="/products?trend=sports"
+              className={isActiveLink("sports") ? "active" : ""}
+              onClick={closeMenu}
+            >
+              Sports
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/products"
+              className={isActiveLink("shop") ? "active" : ""}
+              onClick={closeMenu}
+            >
               Shop
-            </Link>
-          </li>
-
-          <li>
-            <Link to="/about" onClick={closeMenu}>
-              About
-            </Link>
-          </li>
-
-          <li>
-            <Link to="/contact" onClick={closeMenu}>
-              Contact
-            </Link>
-          </li>
-
-          <li>
-            <Link to="/help" onClick={closeMenu}>
-              Help
             </Link>
           </li>
         </ul>
 
         {/* ================= Right Side ================= */}
         <div className="navbar-right">
-          {/* ================= Desktop Search ================= */}
+          {/* Desktop Search */}
           <div className="search-wrapper">
             <div className="search-box">
               <input
@@ -292,42 +317,51 @@ function Navbar() {
             )}
           </div>
 
-          {/* ================= Account ================= */}
-          <button className="icon-btn" onClick={handleAccount}>
+          {/* Account */}
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Account"
+            onClick={handleAccount}
+          >
             <FaRegUser />
           </button>
 
-          {/* ================= Wishlist ================= */}
+          {/* Wishlist */}
           <button
+            type="button"
             className="icon-btn cart-icon"
+            aria-label="Wishlist"
             onClick={() => {
               navigate("/wishlist");
               closeMenu();
             }}
           >
             <FaRegHeart />
-
             {wishlistCount > 0 && (
               <span className="cart-badge">{wishlistCount}</span>
             )}
           </button>
 
-          {/* ================= Cart ================= */}
+          {/* Cart */}
           <button
+            type="button"
             className="icon-btn cart-icon"
+            aria-label="Shopping Cart"
             onClick={() => {
               navigate("/cart");
               closeMenu();
             }}
           >
             <FaShoppingCart />
-
             {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
           </button>
 
-          {/* ================= Mobile Menu Button ================= */}
+          {/* Mobile Menu Toggle */}
           <button
+            type="button"
             className="menu-btn"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
@@ -405,35 +439,20 @@ function Navbar() {
           )}
         </div>
 
-        <Link to="/" onClick={closeMenu}>
-          Home
-        </Link>
+        <Link to="/" onClick={closeMenu}>Home</Link>
+        <Link to="/products?gender=Men" onClick={closeMenu}>Men</Link>
+        <Link to="/products?gender=Women" onClick={closeMenu}>Women</Link>
+        <Link to="/products?trend=sports" onClick={closeMenu}>Sports</Link>
+        <Link to="/products" onClick={closeMenu}>Shop</Link>
+        <Link to="/about" onClick={closeMenu}>About</Link>
+        <Link to="/contact" onClick={closeMenu}>Contact</Link>
+        <Link to="/help" onClick={closeMenu}>Help</Link>
 
-        <Link to="/products?gender=Men" onClick={closeMenu}>
-          Men
-        </Link>
-
-        <Link to="/products?gender=Women" onClick={closeMenu}>
-          Women
-        </Link>
-
-        <Link to="/products" onClick={closeMenu}>
-          Shop
-        </Link>
-
-        <Link to="/about" onClick={closeMenu}>
-          About
-        </Link>
-
-        <Link to="/contact" onClick={closeMenu}>
-          Contact
-        </Link>
-
-        <Link to="/help" onClick={closeMenu}>
-          Help
-        </Link>
-
-        <button className="mobile-account-btn" onClick={handleAccount}>
+        <button
+          type="button"
+          className="mobile-account-btn"
+          onClick={handleAccount}
+        >
           <FaRegUser />
           <span>My Account</span>
         </button>
