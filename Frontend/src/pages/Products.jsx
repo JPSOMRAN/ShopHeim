@@ -34,7 +34,6 @@ function Products() {
   const trimmedSearch = searchQuery.trim();
   const trendQuery = searchParams.get("trend") || "";
 
-  // Helper: updates URL query params so Navbar links & dropdowns stay synced
   const updateFilter = (key, value) => {
     const nextParams = new URLSearchParams(searchParams);
     if (!value || value === "All" || (key === "sort" && value === "Newest")) {
@@ -197,6 +196,7 @@ function Products() {
         case "casual":
           data = data.filter((product) =>
             [
+              "Casual Wear",
               "Shirts",
               "T-Shirts",
               "Jeans",
@@ -208,14 +208,19 @@ function Products() {
           );
           break;
         case "men-active":
-          data = data.filter((product) => product.category === "Men Activewear");
+          data = data.filter((product) =>
+            ["Men Activewear", "Men's Activewear"].includes(product.category)
+          );
           break;
         case "women-active":
-          data = data.filter((product) => product.category === "Women Activewear");
+          data = data.filter((product) =>
+            ["Women Activewear", "Women's Activewear"].includes(product.category)
+          );
           break;
         case "western":
           data = data.filter((product) =>
             [
+              "Western Wear",
               "Blazers",
               "Formal Shirts",
               "Formal Pants",
@@ -230,9 +235,13 @@ function Products() {
         case "sports":
           data = data.filter((product) =>
             [
+              "Sports",
+              "Sportswear",
               "Sports Shoes",
               "Men Activewear",
+              "Men's Activewear",
               "Women Activewear",
+              "Women's Activewear",
               "Cricket Jerseys",
             ].includes(product.category)
           );
@@ -250,13 +259,20 @@ function Products() {
           data = data.filter((product) => product.category === "Grooming");
           break;
         case "beauty":
-          data = data.filter((product) => product.category === "Beauty");
+          data = data.filter((product) =>
+            ["Beauty", "Beauty & Makeup"].includes(product.category)
+          );
           break;
         case "footwear":
           data = data.filter((product) =>
-            ["Footwear", "Sneakers", "Sports Shoes", "Sandals"].includes(
-              product.category
-            )
+            [
+              "Footwear",
+              "Sneakers",
+              "Sports Shoes",
+              "Sandals",
+              "Boots",
+              "Formal Shoes",
+            ].includes(product.category)
           );
           break;
         default:
@@ -477,6 +493,18 @@ function Products() {
               onChange={(value) => updateFilter("category", value)}
               options={[
                 "All",
+                "Ethnic Wear",
+                "Casual Wear",
+                "Men's Activewear",
+                "Women's Activewear",
+                "Western Wear",
+                "Sports",
+                "Loungewear",
+                "Innerwear",
+                "Watches",
+                "Grooming",
+                "Beauty & Makeup",
+                "Footwear",
                 "Shirts",
                 "T-Shirts",
                 "Jeans",
@@ -487,17 +515,12 @@ function Products() {
                 "Formal Shoes",
                 "Boots",
                 "Sandals",
-                "Watches",
                 "Denim Jackets",
                 "Formal Pants",
                 "Tops",
-                "Ethnic Wear",
                 "Men Activewear",
                 "Women Activewear",
                 "Cricket Jerseys",
-                "Loungewear",
-                "Innerwear",
-                "Grooming",
                 "Beauty",
               ]}
             />
@@ -567,7 +590,6 @@ function Products() {
                 </div>
 
                 <div className="product-content">
-                  {/* Fallback defaults keep the row blocks perfectly spaced */}
                   <h4 className="product-brand">{product.brand || "Brand"}</h4>
                   <p className="product-name">
                     {product.name || "Product Details"}
