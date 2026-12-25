@@ -40,14 +40,17 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
+  color: #ffffff;
   background: linear-gradient(
     180deg,
-    rgba(20, 18, 16, 0) 40%,
-    rgba(20, 18, 16, 0.78) 100%
+    rgba(20, 18, 16, 0) 35%,
+    rgba(20, 18, 16, 0.32) 60%,
+    rgba(20, 18, 16, 0.86) 100%
   );
 }
 
-.trend-offer-pill {
+.trend-info .trend-offer-pill {
+  display: inline-block;
   padding: 4px 10px;
   border-radius: var(--radius-pill, 999px);
   background: var(--accent-terracotta, #c46838);
@@ -62,15 +65,18 @@
 .trend-info h3 {
   font-family: var(--font-display, "Playfair Display", Georgia, serif);
   font-size: 1.25rem;
+  line-height: 1.2;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-.trend-cta {
+.trend-info .trend-cta {
   font-size: 0.8rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
   transition: transform 0.2s ease;
 }
 
@@ -109,7 +115,7 @@
     padding: 11px;
   }
 
-  .trend-offer-pill {
+  .trend-info .trend-offer-pill {
     font-size: 0.62rem;
     padding: 3px 8px;
   }
