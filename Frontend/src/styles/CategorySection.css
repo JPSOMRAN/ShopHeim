@@ -1,369 +1,119 @@
-/* ==========================================
-   CATEGORY SECTION
-========================================== */
-
-.categories{
-
-    width:min(92%,1500px);
-
-    margin:90px auto;
-
-    padding:0 15px;
-
+.categories {
+  width: min(94%, 1400px);
+  margin: 0 auto;
+  padding: 52px 0;
 }
 
-.categories h2{
-
-    text-align:center;
-
-    font-size:clamp(2rem,4vw,3rem);
-
-    font-weight:900;
-
-    color:#222;
-
-    margin-bottom:50px;
-
-    letter-spacing:3px;
-
-    text-transform:uppercase;
-
+.categories .section-heading {
+  text-align: center;
+  margin-bottom: 28px;
 }
 
-/* ==========================================
-   GRID
-========================================== */
-
-.category-grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(4,1fr);
-
-    gap:20px;
-
-    width:100%;
-
+.categories .section-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta, #c46838);
+  margin-bottom: 6px;
 }
 
-/* ==========================================
-   CARD
-========================================== */
-
-.category-card{
-
-    position:relative;
-
-    overflow:hidden;
-
-    border-radius:20px;
-
-    cursor:pointer;
-
-    background:#fff;
-
-    height:360px;
-
-    box-shadow:0 12px 28px rgba(0,0,0,.08);
-
-    transition:.35s;
-
+.categories .section-heading h2 {
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  color: var(--accent-ink, #141414);
 }
 
-.category-card:hover{
-
-    transform:translateY(-8px);
-
-    box-shadow:0 18px 40px rgba(0,0,0,.15);
-
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.category-card img{
-
-    width:100%;
-
-    height:100%;
-
-    object-fit:cover;
-
-    display:block;
-
-    transition:.5s;
-
+.category-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-card, 16px);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-frame, #f3f0ea);
+  border: 1px solid var(--border-subtle, #e6e0d6);
 }
 
-.category-card:hover img{
-
-    transform:scale(1.08);
-
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.45s ease;
 }
 
-/* ==========================================
-   OVERLAY
-========================================== */
-
-.category-overlay{
-
-    position:absolute;
-
-    left:0;
-
-    right:0;
-
-    bottom:0;
-
-    height:75px;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:flex-end;
-
-    padding-bottom:16px;
-
-    background:linear-gradient(
-
-        transparent,
-
-        rgba(0,0,0,.88)
-
-    );
-
+.category-card:hover img {
+  transform: scale(1.06);
 }
 
-.category-overlay h3{
-
-    color:#fff;
-
-    font-size:26px;
-
-    font-weight:800;
-
-    letter-spacing:2px;
-
-    text-transform:uppercase;
-
-    transition:.3s;
-
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  color: #ffffff;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 16, 0) 45%,
+    rgba(20, 18, 16, 0.35) 70%,
+    rgba(20, 18, 16, 0.85) 100%
+  );
 }
 
-.category-card:hover .category-overlay h3{
-
-    transform:translateY(-5px);
-
+.category-overlay h3 {
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* ==========================================
-   LARGE DESKTOP
-========================================== */
-
-@media (max-width:1400px){
-
-.category-grid{
-
-    grid-template-columns:repeat(4,1fr);
-
-    gap:18px;
-
+.category-cta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
 }
 
-.category-card{
-
-    height:330px;
-
+.category-card:hover .category-cta {
+  transform: translateX(4px);
 }
 
-.category-overlay h3{
-
-    font-size:24px;
-
+@media (max-width: 900px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
 }
 
-}
-
-/* ==========================================
-   LAPTOP
-========================================== */
-
-@media (max-width:1200px){
-
-.categories{
-
-    width:95%;
-
-}
-
-.category-grid{
-
-    grid-template-columns:repeat(4,1fr);
-
-    gap:16px;
-
-}
-
-.category-card{
-
-    height:280px;
-
-}
-
-.category-overlay{
-
-    height:65px;
-
-}
-
-.category-overlay h3{
-
-    font-size:20px;
-
-}
-
-}
-
-/* ==========================================
-   TABLET
-========================================== */
-
-@media (max-width:992px){
-
-.categories{
-
-    margin:70px auto;
-
-}
-
-.category-grid{
-
-    grid-template-columns:repeat(4,1fr);
-
-    gap:12px;
-
-}
-
-.category-card{
-
-    height:220px;
-
-}
-
-.category-overlay{
-
-    height:55px;
-
-    padding-bottom:12px;
-
-}
-
-.category-overlay h3{
-
-    font-size:16px;
-
-    letter-spacing:1px;
-
-}
-
-}
-
-/* ==========================================
-   MOBILE
-========================================== */
-
-@media (max-width:768px){
-
-.categories{
-
-    width:95%;
-
-    margin:55px auto;
-
-}
-
-.categories h2{
-
-    font-size:2rem;
-
-    margin-bottom:28px;
-
-}
-
-.category-grid{
-
-    grid-template-columns:repeat(2,1fr);
-
-    gap:12px;
-
-}
-
-.category-card{
-
-    height:190px;
-
-    border-radius:16px;
-
-}
-
-.category-overlay{
-
-    height:48px;
-
-    padding-bottom:10px;
-
-}
-
-.category-overlay h3{
-
-    font-size:15px;
-
-    letter-spacing:1px;
-
-}
-
-}
-
-/* ==========================================
-   SMALL MOBILE
-========================================== */
-
-@media (max-width:480px){
-
-.categories{
-
-    width:95%;
-
-    margin:45px auto;
-
-}
-
-.category-grid{
-
-    grid-template-columns:repeat(2,1fr);
-
-    gap:10px;
-
-}
-
-.category-card{
-
-    height:160px;
-
-}
-
-.category-overlay{
-
-    height:42px;
-
-    padding-bottom:8px;
-
-}
-
-.category-overlay h3{
-
-    font-size:13px;
-
-    letter-spacing:.5px;
-
-}
-
+@media (max-width: 600px) {
+  .categories {
+    padding: 36px 0;
+  }
+
+  .category-grid {
+    gap: 12px;
+  }
+
+  .category-overlay {
+    padding: 14px;
+  }
+
+  .category-overlay h3 {
+    font-size: 1.15rem;
+  }
 }

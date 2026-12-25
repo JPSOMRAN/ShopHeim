@@ -7,7 +7,6 @@ import boysImg from "../assets/category/boys-category.jpg";
 import girlsImg from "../assets/category/girls-category.jpg";
 
 function CategorySection() {
-
   const navigate = useNavigate();
 
   const categories = [
@@ -16,19 +15,16 @@ function CategorySection() {
       image: menImg,
       route: "/products?gender=Men",
     },
-
     {
       name: "Women",
       image: womenImg,
       route: "/products?gender=Women",
     },
-
     {
       name: "Boys",
       image: boysImg,
       route: "/products?gender=Boys",
     },
-
     {
       name: "Girls",
       image: girlsImg,
@@ -38,36 +34,27 @@ function CategorySection() {
 
   return (
     <section className="categories">
-
-      <h2>SHOP BY CATEGORY</h2>
+      <div className="section-heading">
+        <span className="section-eyebrow">Curated Departments</span>
+        <h2>Shop by Category</h2>
+      </div>
 
       <div className="category-grid">
-
-        {categories.map((item, index) => (
-
+        {categories.map((item) => (
           <div
-            key={index}
+            key={item.name}
             className="category-card"
             onClick={() => navigate(item.route)}
           >
-
-            <img
-              src={item.image}
-              alt={item.name}
-            />
+            <img src={item.image} alt={item.name} loading="lazy" />
 
             <div className="category-overlay">
-
               <h3>{item.name}</h3>
-
+              <span className="category-cta">Explore →</span>
             </div>
-
           </div>
-
         ))}
-
       </div>
-
     </section>
   );
 }
